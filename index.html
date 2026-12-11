@@ -208,49 +208,21 @@
 
                 <!-- CENTER COLUMN: Tall Vertical U-Shaped Arch Portrait Container -->
                 <div class="lg:col-span-4 flex flex-col items-center reveal active" style="transition-delay: 100ms;">
-                    <div id="portrait-dropzone" class="relative group w-full max-w-[320px] sm:max-w-[340px] bg-surface u-arch-portrait overflow-hidden shadow-[0_18px_44px_-18px_rgba(26,46,68,0.14)] border border-hairline aspect-[3/4.2] flex flex-col items-center justify-center">
+                    <div class="relative group w-full max-w-[320px] sm:max-w-[340px] bg-surface u-arch-portrait overflow-hidden shadow-[0_18px_44px_-18px_rgba(23,23,23,0.18)] border border-hairline aspect-[3/4.2] flex flex-col items-center justify-center">
 
-                        <!-- Automatically loads ./photo.jpg when hosted next to index.html, or displays uploaded CV photo -->
+                        <!-- Permanent Black & White Executive Portrait (gg.jpeg) -->
                         <img id="hero-portrait-img"
-                             src="./photo.jpg"
-                             alt="Yasmine Rhazi Filali"
-                             class="hidden w-full h-full object-cover object-top grayscale contrast-110 transition-transform duration-700 group-hover:scale-[1.02]"
-                             onload="this.classList.remove('hidden'); document.getElementById('portrait-placeholder').classList.add('hidden');"
-                             onerror="this.classList.add('hidden'); document.getElementById('portrait-placeholder').classList.remove('hidden');">
+                             src="./gg.jpeg"<<<
+                             alt="Yasmine Rhazi Filali — Financial Analyst"
+                             class="w-full h-full object-cover object-top grayscale contrast-110 transition-transform duration-700 group-hover:scale-[1.02]"
+                             onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='./gg.png';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='./photo.jpg';}else{this.classList.add('hidden');document.getElementById('portrait-fallback').classList.remove('hidden');}">
 
-                        <!-- Clean Executive Portrait Placeholder inside U-Arch -->
-                        <div id="portrait-placeholder" class="w-full h-full flex flex-col items-center justify-between pt-8 pb-16 px-6 bg-surface text-center">
-                            <span class="font-sans text-[9px] font-semibold tracking-eyebrow uppercase text-slateBlue">
-                                GROUP FP&amp;A · PARIS
-                            </span>
-
-                            <div class="my-auto flex flex-col items-center">
-                                <div class="w-32 h-32 rounded-full bg-surface border border-hairline flex items-end justify-center overflow-hidden mb-3.5">
-                                    <svg class="w-28 h-28 text-navy translate-y-2" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
-                                        <circle cx="60" cy="40" r="21" />
-                                        <path d="M22 112c0-21 17-36 38-36s38 15 38 36H22z" />
-                                    </svg>
-                                </div>
-                                <span class="font-serif font-bold text-lg text-navy">Yasmine Rhazi Filali</span>
-                                <span class="font-sans text-[11px] text-muted mt-1 max-w-[210px]" data-i18n="photo_drop_hint">
-                                    Drag &amp; drop your CV portrait here
-                                </span>
-                            </div>
-
-                            <div class="w-10 h-px bg-hairline"></div>
+                        <!-- Clean Editorial Monogram Fallback (only shown if image file is missing in local preview) -->
+                        <div id="portrait-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 bg-navy text-white text-center">
+                            <span class="font-serif font-bold text-5xl tracking-tight">YR<span class="text-slateBlue">.</span></span>
+                            <span class="font-sans text-[10px] font-semibold tracking-eyebrow uppercase text-muted mt-3">Yasmine Rhazi Filali</span>
                         </div>
-
-                        <!-- Interactive "+ Upload CV Photo" Button -->
-                        <label for="portrait-file-input" class="no-print absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-navy hover:bg-slateBlue text-white font-sans text-[10px] font-semibold tracking-wider uppercase cursor-pointer transition-all shadow-md whitespace-nowrap" data-i18n="photo_upload_btn">
-                            + Upload CV Photo
-                        </label>
-                        <input id="portrait-file-input" type="file" accept="image/*" class="hidden">
                     </div>
-
-                    <!-- Helper Caption for Hosting -->
-                    <p class="font-sans text-[11px] text-muted text-center max-w-[320px] mt-4 leading-relaxed" data-i18n="photo_hosting_note">
-                        Tip: Save your photo as <code class="font-mono text-[10px] text-navy bg-surface px-1.5 py-0.5 rounded border border-hairline">photo.jpg</code> next to <code class="font-mono text-[10px] text-navy bg-surface px-1.5 py-0.5 rounded border border-hairline">index.html</code> so it loads automatically when hosted.
-                    </p>
                 </div>
 
                 <!-- RIGHT COLUMN: 3 Right-Aligned Bold Editorial Metric Blocks with Fine Divider Rules -->
@@ -811,7 +783,6 @@
     <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
     <script>
         let currentLang = 'en';
-        let uploadedPortraitDataUrl = null;
         let activeExpFilter = 'all';
 
         const i18n = {
@@ -827,9 +798,6 @@
                 hero_bio: "I combine financial analysis, performance management and reporting transformation to make financial information more reliable, clear and useful for decision-making.",
                 hero_cta_primary: "EXPLORE EXPERIENCE",
                 hero_cta_secondary: "OPEN MY RESUME",
-                photo_drop_hint: "Drag & drop your CV portrait here",
-                photo_upload_btn: "+ Upload CV Photo",
-                photo_hosting_note: 'Tip: Save your photo as <code class="font-mono text-[10px] text-navy bg-surface px-1.5 py-0.5 rounded border border-hairline">photo.jpg</code> next to <code class="font-mono text-[10px] text-navy bg-surface px-1.5 py-0.5 rounded border border-hairline">index.html</code> so it loads automatically when hosted.',
                 kpi_1_val: "+2 years",
                 kpi_1: "OF EXPERIENCE",
                 kpi_2_val: "4",
@@ -917,9 +885,6 @@
                 hero_bio: "J’allie analyse financière, pilotage de la performance et transformation du reporting pour rendre l’information financière plus fiable, claire et utile à la décision.",
                 hero_cta_primary: "VOIR L'EXPÉRIENCE",
                 hero_cta_secondary: "VOIR MON CV",
-                photo_drop_hint: "Glissez-déposez votre photo de CV ici",
-                photo_upload_btn: "+ Ajouter photo CV",
-                photo_hosting_note: 'Astuce : Enregistrez votre photo sous <code class="font-mono text-[10px] text-navy bg-surface px-1.5 py-0.5 rounded border border-hairline">photo.jpg</code> à côté de <code class="font-mono text-[10px] text-navy bg-surface px-1.5 py-0.5 rounded border border-hairline">index.html</code> pour un chargement automatique en ligne.',
                 kpi_1_val: "+2 ans",
                 kpi_1: "D'EXPÉRIENCE",
                 kpi_2_val: "4",
@@ -1252,9 +1217,7 @@
             const container = document.getElementById('resume-sheet-content');
             const isEn = currentLang === 'en';
 
-            const portraitHtml = uploadedPortraitDataUrl
-                ? `<img src="${uploadedPortraitDataUrl}" alt="Yasmine Rhazi Filali" class="w-20 h-20 rounded-full object-cover object-top grayscale border-2 border-slateBlue shrink-0">`
-                : `<div class="w-20 h-20 rounded-full bg-navy text-white flex items-center justify-center font-serif font-bold text-2xl shrink-0">YR<span class="text-slateBlue">.</span></div>`;
+            const portraitHtml = `<img src="./gg.jpeg" alt="Yasmine Rhazi Filali" onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='./photo.jpg';}else{this.style.display='none';}" class="w-20 h-20 rounded-full object-cover object-top grayscale border-2 border-slateBlue shrink-0">`;
 
             container.innerHTML = `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b-2 border-navy">
@@ -1406,44 +1369,6 @@
             renderProjects();
             renderResumeSheet();
         }
-
-        // Portrait Upload & Drag-and-Drop
-        function handlePortraitFile(file) {
-            if (!file || !file.type.startsWith('image/')) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                uploadedPortraitDataUrl = e.target.result;
-                const img = document.getElementById('hero-portrait-img');
-                const placeholder = document.getElementById('portrait-placeholder');
-                img.src = uploadedPortraitDataUrl;
-                img.classList.remove('hidden');
-                placeholder.classList.add('hidden');
-                renderResumeSheet();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        document.getElementById('portrait-file-input').addEventListener('change', (e) => {
-            if (e.target.files && e.target.files[0]) {
-                handlePortraitFile(e.target.files[0]);
-            }
-        });
-
-        const portraitDropzone = document.getElementById('portrait-dropzone');
-        portraitDropzone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            portraitDropzone.classList.add('ring-2', 'ring-slateBlue');
-        });
-        portraitDropzone.addEventListener('dragleave', () => {
-            portraitDropzone.classList.remove('ring-2', 'ring-slateBlue');
-        });
-        portraitDropzone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            portraitDropzone.classList.remove('ring-2', 'ring-slateBlue');
-            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-                handlePortraitFile(e.dataTransfer.files[0]);
-            }
-        });
 
         // Resume Modal Controls
         function openResumeModal() {
